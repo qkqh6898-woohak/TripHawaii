@@ -17,3 +17,17 @@ test-results/
 playwright-report/
 .env
 .env.*
+
+# ?? ???? ? OS ?? ? ?? ???
+.env*
+*.key
+*.pem
+*secret*.txt
+*secret*.pem
+*secret*.key
+*secret*.local
+secrets/
+*token*.txt
+desktop.ini
+.pytest_cache/
+coverage/

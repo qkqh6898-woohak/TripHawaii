@@ -10,6 +10,8 @@
 
 ## 1. 폰에 설치하기
 
+처음에는 **오늘**에서 다음 일정을 봅니다. 날짜별 계획은 **일정**, 준비물은 **더보기 → 체크리스트**에서 확인합니다. PC에서 소스를 보려면 Node.js 22로 `npm run serve`를 실행하고 <http://localhost:8765/TripHawaii/>를 엽니다. 별도 빌드가 없습니다.
+
 ### 안드로이드 (Chrome)
 1. Chrome 으로 앱 주소를 엽니다.
 2. 오른쪽 위 **⋮ → 홈 화면에 추가** (또는 **앱 설치**).
@@ -125,17 +127,16 @@ npm run check                           # 개인정보 검사 + 데이터 검증
 git config core.hooksPath .githooks     # 커밋 전 자동 검사 켜기 (저장소를 새로 받았을 때 한 번)
 ```
 
-```
-index.html · manifest.webmanifest · sw.js(오프라인) · css/app.css
-js/      main(주소→화면) today days maps wallet checklist expenses phrases settings more
-         time(하와이·한국 시각) trip db prefs crypto weather tts sw-client ui viewer util
-data/    trip.json(일정·장소) phrases.json checklists.json videos.json(유튜브) ideas.json(추천 코스·알림) secret.enc(암호화된 예약)
-maps/    make_maps.py 가 trip.json 으로 그린 약도 PNG
-photos/  대표 사진 (직접 찍거나 받은 사진만)
-tools/   validate · encrypt · decrypt-check · scan-secrets · build-precache · serve · maps/
-tests/   *.test.mjs(단위) · smoke.spec.mjs(브라우저)
-private/ ⚠️ 커밋 금지 — 예약 원본 (trip-secret.json, vouchers/)
-```
+| 경로 | 역할 |
+|---|---|
+| `index.html`, `manifest.webmanifest`, `sw.js`, `css/app.css` | 화면 시작, 홈 화면 설치, 오프라인 캐시, 스타일 |
+| `js/` | 화면과 이동, 시각·일정·경비·암호화·날씨 처리 |
+| `data/` | 일정·장소·회화·체크리스트·영상·추천 코스, 암호화된 예약 |
+| `maps/`, `photos/` | 로컬에서 생성한 약도와 직접 찍거나 받은 대표 사진 |
+| `tools/`, `tests/` | 데이터·지도·암호화·서버 도구, 단위·브라우저 검사 |
+| `private/` | 예약·바우처 원본 전용. 커밋 금지 |
+
+개발 서버는 같은 네트워크의 다른 기기에서도 접속할 수 있습니다. 신뢰할 수 있는 네트워크에서만 실행합니다.
 
 지도 다시 그리기에는 Python 과 `pip install matplotlib numpy Pillow koreanize-matplotlib` 가 필요합니다
 (한글 글꼴은 `koreanize-matplotlib` 에 들어 있는 나눔고딕을 씁니다).
